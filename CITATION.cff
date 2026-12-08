@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these computational materials, please cite this repository."
+title: "Competition among Demand Aggregators: Computational Materials"
+type: software
+authors:
+  - family-names: Smakhtina
+    given-names: Yana
+    orcid: "https://orcid.org/0009-0006-1018-4212"
+  - family-names: Krylatov
+    given-names: Alexander
