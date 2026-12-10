@@ -14,25 +14,37 @@ python -m pip install -r requirements.txt
 
 ## Reproduction
 
-Run the following commands from the repository root:
+Run the commands below from the repository root.
+
+### Regenerate the figures and tables from the saved results
 
 ```bash
-python audit.py
-python local_robustness.py
-python figures_and_tables.py
+python -m experiments.figures_and_tables
 ```
 
-The first two commands recalculate the numerical experiments without using saved results as input. They use four worker processes and may take substantial time. The last command generates six monochrome PDF figures and Tables 1–4 using `results.json` and the model. To regenerate the plots from the included numerical results without rerunning the effort experiments, execute only the last command. All generated files are written in this directory (figures in `figures/`). Table 5 is a summary of the normalization rows in `local_robustness.csv`, with profit changes multiplied by 100.
+This command uses `results/results.json` and `results/local_robustness.csv`, together with the procurement model, to generate six PDF figures in `figures/` and the CSV data for Tables 1 through 5 in `results/tables/`. It does not rerun the effort experiments.
+
+### Recalculate the experiments from scratch
+
+```bash
+python -m experiments.main
+python -m experiments.robustness
+python -m experiments.figures_and_tables
+```
+
+The first two commands use four worker processes each and may take substantial time. They overwrite the saved experiment results in `results/`. Run them in a separate copy if you want to keep the original results for comparison.
 
 ## Files
 
-- `audit.py`: procurement model, numerical equilibrium solver, deviation diagnostic and 174 main experiment runs.
-- `local_robustness.py`: three derivative comparisons, 60 producer-sample runs and 12 cost-normalization runs.
-- `figures_and_tables.py`: monochrome figure generation and procurement/effort table export.
-- `results.json`, `results.csv`: recorded main experiment results, including convergence diagnostics.
-- `local_derivatives.csv`, `local_robustness.csv`: recorded additional experiments.
-- `table1.csv`–`table5.csv`: numerical table data before publication rounding.
-- `figures/`: six figures included in the manuscript.
+- `src/model.py`, `src/effort.py`: procurement model, numerical equilibrium solvers, and deviation checks.
+- `experiments/main.py`: 174 main experiment runs.
+- `experiments/robustness.py`: three derivative comparisons, 60 producer-sample runs, and 12 cost-normalization runs.
+- `experiments/figures_and_tables.py`: generation of the six figures and five table datasets.
+- `results/results.json`, `results/results.csv`: recorded main experiment results, including convergence diagnostics.
+- `results/local_derivatives.csv`, `results/local_robustness.csv`: recorded additional experiments.
+- `results/tables/`: numerical data for Tables 1 through 5 before publication rounding. Table 5 summarizes the normalization runs, with profit changes multiplied by 100.
+- `figures/`: the six figures included in the manuscript.
+- `notebooks/`: examples for procurement, competitive effort, and heterogeneous aggregators.
 
 ## Numerical accuracy and limitations
 
